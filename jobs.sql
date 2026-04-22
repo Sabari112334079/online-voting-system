@@ -1,0 +1,27 @@
+-- Create jobs table
+CREATE TABLE IF NOT EXISTS jobs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    employer_id INT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    company_name VARCHAR(100) NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    job_type ENUM('full-time', 'part-time', 'contract', 'internship', 'remote') NOT NULL DEFAULT 'full-time',
+    experience_level ENUM('entry', 'mid', 'senior', 'lead') NOT NULL DEFAULT 'mid',
+    salary_min DECIMAL(10,2) DEFAULT NULL,
+    salary_max DECIMAL(10,2) DEFAULT NULL,
+    salary_currency VARCHAR(10) DEFAULT 'USD',
+    description TEXT NOT NULL,
+    requirements TEXT,
+    benefits TEXT,
+    application_deadline DATE DEFAULT NULL,
+    status ENUM('draft', 'active', 'closed', 'expired') DEFAULT 'active',
+    views_count INT DEFAULT 0,
+    applications_count INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (employer_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_employer (employer_id),
+    INDEX idx_status (status),
+    INDEX idx_location (location),
+    INDEX idx_job_type (job_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
