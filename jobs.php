@@ -608,9 +608,7 @@ try {
             </div>
         </div>
         <?php if ($isJobSeeker): ?>
-        <a href="saved-jobs.php" class="btn-saved-jobs">
-            <i class="fas fa-bookmark" style="font-size:0.8rem;"></i> Saved Jobs
-        </a>
+       
         <?php endif; ?>
     </div>
 </div>
@@ -772,11 +770,7 @@ try {
                                 <?php if ($isJobSeeker): ?>
                                     <form method="POST" style="display:contents;">
                                         <input type="hidden" name="job_id" value="<?= $job['id'] ?>">
-                                        <button type="submit" name="action" value="<?= $isSaved ? 'unsave' : 'save' ?>"
-                                            class="btn-save <?= $isSaved ? 'saved' : 'unsaved' ?>">
-                                            <i class="fas fa-bookmark" style="font-size:0.75rem;"></i>
-                                            <?= $isSaved ? 'Saved' : 'Save' ?>
-                                        </button>
+                                        
                                     </form>
                                     <button type="button" class="btn-apply open-apply-modal"
                                         data-job-id="<?= $job['id'] ?>"
@@ -788,9 +782,7 @@ try {
                                         <i class="fas fa-sign-in-alt" style="font-size:0.75rem;"></i> Login to Apply
                                     </a>
                                 <?php endif; ?>
-                                <a href="job-detail.php?id=<?= $job['id'] ?>" class="btn-details">
-                                    <i class="fas fa-eye" style="font-size:0.75rem;"></i> Details
-                                </a>
+                             
                             </div>
                         </div>
                     </div>
